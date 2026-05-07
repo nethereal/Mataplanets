@@ -1,0 +1,90 @@
+<div id="backstage-ui" class="fixed inset-0 z-[200] pointer-events-none opacity-0 transition-opacity duration-500 overflow-hidden">
+    <!-- Grid Overlay -->
+    <div class="absolute inset-0 bg-[url('/textures/noise.png')] opacity-20 mix-blend-overlay"></div>
+    <div class="absolute inset-0 border-[20px] border-primary-deep/50"></div>
+    
+    <!-- Technical Data Corner (Top Left) -->
+    <div class="absolute top-12 left-12 flex flex-col gap-1 font-mono text-[10px] uppercase text-primary-deep">
+        <div class="flex gap-4">
+            <span class="opacity-40">Mode:</span>
+            <span class="font-bold">Technical Documentation [BACKSTAGE]</span>
+        </div>
+        <div class="flex gap-4">
+            <span class="opacity-40">System:</span>
+            <span>Astro 5.5 + Three.js + GSAP</span>
+        </div>
+        <div class="flex gap-4">
+            <span class="opacity-40">Renderer:</span>
+            <span>WebGL 2.0 / PBR Pipeline</span>
+        </div>
+    </div>
+
+    <!-- Performance Stats (Top Right) -->
+    <div class="absolute top-12 right-12 flex flex-col items-end gap-1 font-mono text-[10px] uppercase text-primary-deep">
+        <div class="flex gap-4">
+            <span class="opacity-40">FPS:</span>
+            <span id="fps-counter">60.0</span>
+        </div>
+        <div class="flex gap-4">
+            <span class="opacity-40">VRAM:</span>
+            <span>~256MB / 8k Textures</span>
+        </div>
+        <div class="flex gap-4">
+            <span class="opacity-40">Geometry:</span>
+            <span>Draco / 15MB Payload</span>
+        </div>
+    </div>
+
+    <!-- Center Label -->
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center">
+            <div class="text-[10px] uppercase tracking-[1em] font-bold mb-4 opacity-50">Orbital Path Synchronized</div>
+            <h2 class="text-4xl font-bold tracking-tighter uppercase italic">Solar System Wireframe</h2>
+        </div>
+    </div>
+
+    <!-- Bottom Data Stream -->
+    <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+        <div class="max-w-xs flex flex-col gap-2">
+            <p class="text-[10px] leading-tight font-mono opacity-60">
+                TRANSITION_MESH_SRC: trench_path.obj<br/>
+                SPLINE_TYPE: CatmullRomCurve3<br/>
+                INTERPOLATION: GSAP ScrollTrigger [lerp=0.1]
+            </p>
+        </div>
+        
+        <div class="text-right">
+             <span class="text-[10px] font-mono opacity-40 uppercase">Exit: Type 'INSIDE' again or Refresh</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('backstage-toggle', (e) => {
+        const active = (e as CustomEvent).detail.active;
+        const ui = document.getElementById('backstage-ui');
+        if (ui) {
+            ui.style.opacity = active ? '1' : '0';
+            ui.style.pointerEvents = active ? 'auto' : 'none';
+        }
+    });
+
+    // Mock FPS counter
+    const fpsCounter = document.getElementById('fps-counter');
+    let lastTime = performance.now();
+    let frames = 0;
+
+    function updateFPS() {
+        frames++;
+        const time = performance.now();
+        if (time >= lastTime + 1000) {
+            if (fpsCounter) {
+                fpsCounter.innerText = ((frames * 1000) / (time - lastTime)).toFixed(1);
+            }
+            lastTime = time;
+            frames = 0;
+        }
+        requestAnimationFrame(updateFPS);
+    }
+    updateFPS();
+</script>

@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/core/Navigation.astro';
+import BackstageUI from '../components/islands/BackstageUI.astro';
+import TurbulenceOverlay from '../components/core/TurbulenceOverlay.astro';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Hadal Ridge - Abyssal Exploration and Corporate Infrastructure" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Google Fonts: Plus Jakarta Sans -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<Navigation />
+		<BackstageUI />
+		<TurbulenceOverlay />
+		<!-- WebGL Context Layer -->
+		<div id="canvas-container" aria-hidden="true">
+			<canvas id="webgl-canvas"></canvas>
+		</div>
+
+		<!-- UI Layer -->
+		<div id="ui-root" class="relative z-10">
+			<slot />
+		</div>
+
+		<!-- Core Orchestration Scripts -->
+		<script>
+			import '../scripts/main.js';
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	/* Custom styles that need to be global can go here */
+</style>

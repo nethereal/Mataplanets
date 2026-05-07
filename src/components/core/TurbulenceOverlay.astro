@@ -1,0 +1,43 @@
+<div id="turbulence-overlay" class="fixed inset-0 z-[150] pointer-events-none opacity-0 bg-primary-deep flex items-center justify-center">
+    <div class="turbulence-waves absolute inset-0 opacity-20">
+        <!-- Animated Wave Background -->
+    </div>
+    <div class="text-[10px] uppercase tracking-[0.8em] font-bold text-bg-tint animate-pulse">
+        System Pressure Stabilizing
+    </div>
+</div>
+
+<style>
+    #turbulence-overlay {
+        transition: opacity 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+    }
+    
+    #turbulence-overlay.active {
+        opacity: 1;
+    }
+
+    .turbulence-waves {
+        background-image: radial-gradient(circle at center, transparent 0%, #000 100%),
+                          url('/textures/noise.png');
+        background-size: cover;
+        filter: contrast(150%) brightness(50%);
+    }
+</style>
+
+<script>
+    window.addEventListener('section-transition', () => {
+        const overlay = document.getElementById('turbulence-overlay');
+        overlay?.classList.add('active');
+        
+        setTimeout(() => {
+            overlay?.classList.remove('active');
+        }, 1200);
+    });
+
+    // Hook into menu clicks
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+            window.dispatchEvent(new CustomEvent('section-transition'));
+        });
+    });
+</script>

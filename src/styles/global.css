@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-deep: #29648e;
+  --color-bg-tint: #f4f6f8;
+  
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  :root {
+    --primary-deep: #29648e;
+    --bg-tint: #f4f6f8;
+  }
+
+  html {
+    background: transparent;
+  }
+
+  body {
+    @apply text-bg-tint font-plus-jakarta;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Fixed WebGL Canvas Container */
+  #canvas-container {
+    @apply fixed inset-0 -z-10 w-full h-full;
+    background: #29648e; /* Abyssal fallback */
+  }
+}
+
+/* Scroll Customization for Lenis */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

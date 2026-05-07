@@ -1,0 +1,56 @@
+---
+import { corporateNodes } from '../../data/nodes';
+---
+
+<div class="node-slider-container relative w-full overflow-hidden py-24">
+    <div class="flex items-center gap-8 mb-12 px-12 md:px-24">
+        <h2 class="text-xs uppercase tracking-[0.3em] opacity-50 font-bold">Global Infrastructure Nodes</h2>
+        <div class="h-px flex-1 bg-bg-tint/10"></div>
+        <div class="flex gap-4">
+            <button id="node-prev" class="w-10 h-10 border border-bg-tint/20 rounded-full flex items-center justify-center hover:bg-bg-tint hover:text-primary-deep transition-all">←</button>
+            <button id="node-next" class="w-10 h-10 border border-bg-tint/20 rounded-full flex items-center justify-center hover:bg-bg-tint hover:text-primary-deep transition-all">→</button>
+        </div>
+    </div>
+
+    <div id="node-track" class="flex gap-6 px-12 md:px-24 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        {corporateNodes.map((node) => (
+            <div class="node-card flex-shrink-0 w-[300px] aspect-[3/4] border border-bg-tint/10 bg-white/5 backdrop-blur-sm p-8 flex flex-col justify-between group hover:border-bg-tint transition-colors text-bg-tint">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest opacity-40 font-bold mb-4 block">{node.id}</span>
+                    <h3 class="text-3xl font-bold tracking-tighter uppercase mb-2">{node.location}</h3>
+                    <p class="text-xs uppercase tracking-widest opacity-60 font-bold">{node.country}</p>
+                </div>
+                
+                <div class="pt-8 border-t border-bg-tint/5">
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-bold opacity-40 mb-1">Role</p>
+                    <p class="text-sm font-medium mb-4">{node.role}</p>
+                    
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-bold opacity-40 mb-1">Infrastructure</p>
+                    <p class="text-sm font-medium">{node.infrastructure}</p>
+                </div>
+
+                <div class="absolute inset-0 bg-bg-tint opacity-0 group-hover:opacity-[0.02] transition-opacity pointer-events-none"></div>
+            </div>
+        ))}
+    </div>
+</div>
+
+<script>
+    const track = document.getElementById('node-track');
+    const nextBtn = document.getElementById('node-next');
+    const prevBtn = document.getElementById('node-prev');
+    
+    let currentX = 0;
+    const cardWidth = 300 + 24; // Width + Gap
+    
+    nextBtn?.addEventListener('click', () => {
+        const maxScroll = (track?.scrollWidth || 0) - window.innerWidth + 48;
+        currentX = Math.max(currentX - cardWidth, -maxScroll);
+        if (track) track.style.transform = `translateX(${currentX}px)`;
+    });
+    
+    prevBtn?.addEventListener('click', () => {
+        currentX = Math.min(currentX + cardWidth, 0);
+        if (track) track.style.transform = `translateX(${currentX}px)`;
+    });
+</script>

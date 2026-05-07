@@ -1,0 +1,30 @@
+---
+const logos = [
+    { name: 'Mercy Ships', src: '/icons/mercy-ships.png' },
+    { name: 'The Doyenne Initiative', src: '/icons/doyenne.png' },
+    { name: 'Alsama', src: '/icons/alsama.png' },
+    { name: 'UN Global Compact', src: '/icons/un-compact.png' },
+    { name: 'Clean Shipping Alliance', src: '/icons/csa.png' }
+];
+---
+
+<div class="ngo-slider py-24 border-t border-bg-tint/5">
+    <div class="px-12 md:px-24 mb-12">
+         <h2 class="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Strategic Philanthropy & Governance</h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 px-12 opacity-40 grayscale hover:grayscale-0 transition-all">
+        {logos.map(logo => (
+            <div class="flex flex-col items-center gap-4 group cursor-pointer">
+                <div class="w-16 h-16 bg-bg-tint/5 rounded-full flex items-center justify-center border border-bg-tint/5 group-hover:border-bg-tint transition-colors">
+                    <!-- Placeholder SVG for Logo -->
+                    <svg class="w-8 h-8 text-bg-tint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v8M8 12h8" />
+                    </svg>
+                </div>
+                <span class="text-[8px] uppercase tracking-widest font-bold text-center text-bg-tint">{logo.name}</span>
+            </div>
+        ))}
+    </div>
+</div>

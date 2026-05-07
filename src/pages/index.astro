@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { divisions } from '../data/divisions';
+import NodeSlider from '../components/islands/NodeSlider.astro';
+import NGOSlider from '../components/ui/NGOSlider.astro';
+---
+
+<Layout title="Solaris Path | Solar System Journey">
+	<main>
+		<!-- Hero Section -->
+		<section id="hero" class="h-screen flex flex-col items-center justify-center text-center px-4">
+			<h1 class="text-6xl md:text-9xl font-bold tracking-tighter uppercase mb-6 opacity-0 animate-in">
+				Solaris Path
+			</h1>
+			<p class="text-xl md:text-2xl max-w-2xl font-medium tracking-tight opacity-0 animate-in-delay">
+				An outward journey from the heart of the Sun to the ringed giants of the outer system.
+			</p>
+			
+			<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-30">
+				<span class="text-[10px] uppercase tracking-[0.4em] font-bold">Scroll to Explore</span>
+				<div class="w-px h-12 bg-bg-tint"></div>
+			</div>
+		</section>
+
+		<!-- Divisions Sections -->
+		{divisions.map((div, index) => (
+			<section id={div.id} class="h-screen flex items-center justify-center px-12 md:px-24 py-24">
+				<div class="max-w-2xl text-center">
+					<span class="text-[10px] uppercase tracking-[0.5em] font-bold opacity-30 mb-8 block">Sector {index + 1}</span>
+					<h2 class="text-5xl md:text-8xl font-bold tracking-tighter uppercase mb-8 leading-[0.9]">{div.title}</h2>
+					<p class="text-xl md:text-2xl font-medium mb-12 opacity-80 leading-relaxed">
+						{div.description}
+					</p>
+					
+					<div class="flex flex-wrap gap-4 justify-center">
+						{div.nodes.map(node => (
+							<span class="px-6 py-2 border border-bg-tint/10 rounded-full text-[10px] uppercase tracking-widest font-bold">
+								{node}
+							</span>
+						))}
+					</div>
+				</div>
+			</section>
+		))}
+
+		<!-- Global Infrastructure Slider -->
+		<section id="global-nodes" class="h-screen bg-bg-tint/5 backdrop-blur-3xl">
+			<NodeSlider />
+		</section>
+
+		<section id="ngo-slider" class="h-screen">
+			<NGOSlider />
+		</section>
+
+		<!-- Footer -->
+		<footer class="h-screen flex flex-col items-center justify-center p-12 text-center border-t border-bg-tint/5">
+			<div class="mb-12">
+				<h2 class="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-4">Beyond the Horizon</h2>
+				<p class="text-lg opacity-60">The solar system is just the beginning of our journey.</p>
+			</div>
+			
+			<a href="#" class="px-12 py-6 bg-bg-tint text-primary-deep rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform">
+				Join the Expedition
+			</a>
+			
+			<div class="absolute bottom-12 w-full flex justify-between px-12 text-[10px] uppercase tracking-widest font-bold opacity-30">
+				<span>&copy; 2026 Solaris Path Project</span>
+				<div class="flex gap-8">
+					<a href="#">Privacy</a>
+					<a href="#">Terms</a>
+					<a href="#">Security</a>
+				</div>
+				<span>Geneva, CH</span>
+			</div>
+		</footer>
+	</main>
+</Layout>
+
+<style>
+	.animate-in {
+		animation: fadeInUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+	
+	.animate-in-delay {
+		animation: fadeInUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+	}
+
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(40px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

@@ -1,0 +1,88 @@
+---
+import { divisions } from '../../data/divisions';
+---
+
+<nav class="fixed top-0 left-0 w-full z-50 p-8 flex justify-between items-start pointer-events-none">
+    <!-- Logo Area -->
+    <div class="pointer-events-auto">
+        <a href="/" class="group">
+            <h1 class="text-2xl font-bold tracking-tighter uppercase transition-colors group-hover:text-white">
+                Solaris Path
+            </h1>
+            <span class="text-[10px] uppercase tracking-[0.2em] opacity-50">Interplanetary Infrastructure</span>
+        </a>
+    </div>
+
+    <!-- Menu Toggle (Right) -->
+    <div class="pointer-events-auto flex flex-col items-end gap-12">
+        <button id="menu-toggle" class="group flex items-center gap-4 focus:outline-none">
+            <span class="text-xs uppercase tracking-widest font-bold opacity-0 group-hover:opacity-100 transition-opacity">Menu</span>
+            <div class="w-10 h-10 flex flex-col justify-center items-center gap-1.5 border border-primary-deep/20 rounded-full group-hover:border-white transition-colors">
+                <span class="w-5 h-px bg-current"></span>
+                <span class="w-5 h-px bg-current"></span>
+            </div>
+        </button>
+
+        <!-- Division Links (Vertical) -->
+        <div class="hidden md:flex flex-col items-end gap-2 text-right">
+            {divisions.map((div) => (
+                <a 
+                    href={`#${div.id}`} 
+                    class="text-[10px] uppercase tracking-widest font-bold opacity-30 hover:opacity-100 transition-opacity"
+                >
+                    {div.title}
+                </a>
+            ))}
+        </div>
+    </div>
+</nav>
+
+<!-- Fullscreen Menu Overlay (To be implemented) -->
+<div id="menu-overlay" class="fixed inset-0 bg-primary-deep text-bg-tint z-[100] translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] flex items-center justify-center">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-24 p-12 max-w-7xl w-full">
+        <div class="flex flex-col gap-8">
+             <h2 class="text-xs uppercase tracking-[0.3em] opacity-50 font-bold border-b border-bg-tint/10 pb-4">Exploration Sectors</h2>
+             <div class="flex flex-col gap-4">
+                 {divisions.map((div) => (
+                     <a href={`#${div.id}`} class="text-5xl md:text-7xl font-bold tracking-tighter hover:italic transition-all inline-block hover:translate-x-4">
+                         {div.title}
+                     </a>
+                 ))}
+             </div>
+        </div>
+        <div class="flex flex-col justify-between py-12">
+            <div class="flex flex-col gap-4">
+                <h3 class="text-xs uppercase tracking-[0.3em] opacity-50 font-bold">Connect</h3>
+                <div class="flex flex-col text-2xl font-medium">
+                    <a href="#" class="hover:opacity-50 transition-opacity">Geneva (HQ)</a>
+                    <a href="#" class="hover:opacity-50 transition-opacity">Singapore</a>
+                    <a href="#" class="hover:opacity-50 transition-opacity">Dubai</a>
+                </div>
+            </div>
+            <button id="menu-close" class="text-left text-xs uppercase tracking-[0.3em] font-bold hover:opacity-50 transition-opacity">
+                Close / Return
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const menuOverlay = document.getElementById('menu-overlay');
+
+    menuToggle?.addEventListener('click', () => {
+        menuOverlay?.classList.remove('translate-y-full');
+    });
+
+    menuClose?.addEventListener('click', () => {
+        menuOverlay?.classList.add('translate-y-full');
+    });
+
+    // Close menu on ESC
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            menuOverlay?.classList.add('translate-y-full');
+        }
+    });
+</script>
